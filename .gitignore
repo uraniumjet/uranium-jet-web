@@ -1,0 +1,12 @@
+# 1. Ignore the heavy library folder (Node can always rebuild this)
+node_modules/
+
+# 2. Ignore your secret vault (Crucial for security!)
+.env
+
+# 3. Ignore log files (System-generated junk)
+*.log
+
+# 4. Ignore OS-specific files (Invisible junk from Windows/Mac)
+.DS_Store
+Thumbs.db

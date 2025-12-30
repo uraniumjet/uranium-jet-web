@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+
+<main style="padding: 50px 20px; font-family: Arial, sans-serif;">
+    <h2 style="text-align: center; color: #333;">Admin Inbox</h2>
+    <p style="text-align: center; color: #666;">Total Messages: <%= messages.length %></p>
+
+    <div style="max-width: 1000px; margin: 0 auto; background: white; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); overflow: hidden;">
+       <table style="width: 100%; border-collapse: collapse; text-align: left;">
+    <thead style="background-color: #007bff; color: white;">
+        <tr>
+            <th style="padding: 15px;">ID</th>
+            <th style="padding: 15px;">Name</th>
+            <th style="padding: 15px;">Email</th>
+            <th style="padding: 15px;">Message</th>
+            <th style="padding: 15px;">Actions</th> </tr>
+    </thead>
+    <tbody>
+        <% messages.forEach(msg => { %>
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 15px;"><%= msg.id %></td>
+                <td style="padding: 15px;"><%= msg.name %></td>
+                <td style="padding: 15px;"><%= msg.email %></td>
+                <td style="padding: 15px;"><%= msg.message %></td>
+                <td style="padding: 15px;">
+                    <form action="/admin/delete/<%= msg.id %>?pass=uranium123" method="POST" onsubmit="return confirm('Delete this message permanently?')">
+                        <button type="submit" style="background: #dc3545; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer;">
+                            <i class="bi bi-trash"></i> Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        <% }) %>
+    </tbody>
+</table>
+    </div>
+</main>
+
+<%- include('partials/footer') %>
